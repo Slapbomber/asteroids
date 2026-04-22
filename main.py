@@ -9,11 +9,15 @@ def main():
     print("Screen width: 1280")
     print("Screen height: 720")
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     Clock = pygame.time.Clock()
+    
     
     while True:
         framerate = Clock.tick(60)
@@ -25,8 +29,9 @@ def main():
                 return
         
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        for drawables in drawable:
+            drawables.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
         
         
