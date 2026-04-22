@@ -14,8 +14,10 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     Clock = pygame.time.Clock()
-    dt = Clock.tick(60) / 1000
+    
     while True:
+        framerate = Clock.tick(60)
+        dt = framerate / 1000
         log_state()
 
         for event in pygame.event.get():
@@ -24,8 +26,9 @@ def main():
         
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
-        Clock.tick(60)
+        
         
         
 if __name__ == "__main__":
